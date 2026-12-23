@@ -34,6 +34,7 @@ import android.widget.Button
 import android.widget.FrameLayout
 import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
 import kotlin.math.abs
 import kotlin.math.hypot
@@ -93,6 +94,7 @@ class ComposeKeyboardView(
     private var symbolPage = 0
     private var isCaps = false
     private var isCapsLock = false
+    private var hindiExtendedMode = false
     private var lastShiftTapMs = 0L
     private var spaceTouchDownX = 0f
     private var spaceLastCursorX = 0f
@@ -185,6 +187,52 @@ class ComposeKeyboardView(
         listOf("अ", "आ", "इ", "ई", "उ", "ऊ", "ऋ", "ॠ", "ए", "ऐ", "ओ"),
         listOf("औ", "अं", "अः", "ऑ", "ऍ", "क्ष", "त्र", "ज्ञ", "श्र", "ड़", "ढ़"),
         listOf("⇧", "ङ", "ञ", "क़", "ख़", "ग़", "ज़", "फ़", "ॐ", "।", "⌫")
+    )
+    private data class HindiExtendedSection(val title: String, val items: List<String>, val columns: Int)
+    private val hindiExtendedSections = listOf(
+        HindiExtendedSection(
+            title = "स्वर (Vowels)",
+            items = listOf(
+                "अ", "आ", "इ", "ई", "उ", "ऊ", "ऋ", "ॠ", "ऌ", "ॡ", "ए", "ऐ", "ओ", "औ",
+                "अं", "अः", "अँ", "ॲ", "ऑ", "ऍ", "ऎ", "ऒ"
+            ),
+            columns = 8
+        ),
+        HindiExtendedSection(
+            title = "व्यंजन व नुक़्ता (Consonants)",
+            items = listOf(
+                "क", "ख", "ग", "घ", "ङ", "च", "छ", "ज", "झ", "ञ",
+                "ट", "ठ", "ड", "ढ", "ण", "त", "थ", "द", "ध", "न",
+                "प", "फ", "ब", "भ", "म", "य", "र", "ल", "व", "श",
+                "ष", "स", "ह", "ळ", "ऱ", "ऴ", "ऩ",
+                "क़", "ख़", "ग़", "ज़", "फ़", "ड़", "ढ़", "ऴ"
+            ),
+            columns = 8
+        ),
+        HindiExtendedSection(
+            title = "संयुक्ताक्षर व संयुक्त व्यंजन (Conjuncts)",
+            items = listOf(
+                "क्ष", "त्र", "ज्ञ", "श्र",
+                "क्क", "क्त", "क्य", "क्र", "क्ल", "ख्य", "ग्न", "ग्र", "ग्ल",
+                "च्च", "च्छ", "ज्ज", "ज्व", "ट्ट", "ड्ड", "ण्य",
+                "त्त", "त्थ", "त्न", "त्य", "त्व",
+                "द्द", "द्ध", "द्य", "द्व", "द्र",
+                "न्न", "न्य", "न्म", "प्त", "प्य", "प्र", "प्ल",
+                "ब्ब", "ब्य", "ब्र", "म्प", "म्ब", "म्म", "म्य",
+                "ल्ल", "ल्य", "व्र", "श्च", "श्न", "श्व",
+                "ष्ट", "ष्ठ", "स्त", "स्थ", "स्प", "स्म", "स्व",
+                "ह्न", "ह्म", "ह्य", "ह्र"
+            ),
+            columns = 6
+        ),
+        HindiExtendedSection(
+            title = "अंक व चिह्न (Digits & Marks)",
+            items = listOf(
+                "०", "१", "२", "३", "४", "५", "६", "७", "८", "९",
+                "ॐ", "ऽ", "।", "॥", "़", "्", "ँ", "ं", "ः"
+            ),
+            columns = 7
+        )
     )
     private val alphaRows = listOf(
         listOf("q", "w", "e", "r", "t", "y", "u", "i", "o", "p"),
@@ -311,6 +359,7 @@ class ComposeKeyboardView(
         forceAlphaOverride = false
         isSymbolMode = false
         symbolPage = 0
+        hindiExtendedMode = false
         if (currentPanel != KeyboardPanelMode.HANDWRITING || nextFieldType != InputFieldType.NORMAL) {
             currentPanel = KeyboardPanelMode.ALPHA
         }
@@ -814,14 +863,50 @@ class ComposeKeyboardView(
             keys.add(if (hindiActive && isCaps) hindiNumberRow else numberRow)
         }
         if (hindiActive) {
-            // Dedicated always-accessible Matra & modifier strip showing live combinations for the last consonant
+            // Dedicated option button ("संयु+" / "कखग") + scrollable live Matra & modifier strip
             val matraHeightPx = dp(40)
-            val matraScroll = HorizontalScrollView(context).apply {
-                isHorizontalScrollBarEnabled = false
-                isFillViewport = true
+            val stripContainer = LinearLayout(context).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
                 layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, matraHeightPx).apply {
                     setMargins(0, dp(2), 0, dp(4))
                 }
+            }
+            val extendedToggleBtn = Button(context).apply {
+                text = if (hindiExtendedMode) "कखग" else "संयु+"
+                isAllCaps = false
+                setTextColor(if (hindiExtendedMode) theme.keyBg else theme.glowColor)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
+                typeface = Typeface.DEFAULT_BOLD
+                background = if (hindiExtendedMode) {
+                    android.graphics.drawable.GradientDrawable().apply {
+                        setColor(theme.glowColor)
+                        cornerRadius = dp(8).toFloat()
+                    }
+                } else {
+                    obtainKeyDrawable(isPressed = false, isSpecialKey = true)
+                }
+                stateListAnimator = null
+                setPadding(dp(6), 0, dp(6), 0)
+                minWidth = 0
+                minimumWidth = 0
+                minHeight = 0
+                minimumHeight = 0
+                layoutParams = LinearLayout.LayoutParams(dp(56), dp(35)).apply {
+                    setMargins(dp(2), 0, dp(4), 0)
+                }
+                setOnClickListener {
+                    performTapFeedback(this)
+                    hindiExtendedMode = !hindiExtendedMode
+                    buildLayout()
+                }
+            }
+            stripContainer.addView(extendedToggleBtn)
+
+            val matraScroll = HorizontalScrollView(context).apply {
+                isHorizontalScrollBarEnabled = false
+                isFillViewport = true
+                layoutParams = LinearLayout.LayoutParams(0, matraHeightPx, 1f)
             }
             matraScrollRef = matraScroll
             val matraRow = LinearLayout(context).apply {
@@ -870,7 +955,71 @@ class ComposeKeyboardView(
                 matraRow.addView(mBtn)
             }
             matraScroll.addView(matraRow)
-            container.addView(matraScroll)
+            stripContainer.addView(matraScroll)
+            container.addView(stripContainer)
+        }
+
+        if (hindiActive && hindiExtendedMode && !isSymbolMode) {
+            val spaceLabel = "हिन्दी"
+            val returnLabel = actionLabel
+            container.addView(buildHindiExtendedGrid(dp(config.keySpacingDp.toInt().coerceIn(2, 6))))
+
+            val bottomRow = when (inputFieldType) {
+                InputFieldType.EMAIL -> listOf("123", "@", spaceLabel, "⌫", returnLabel)
+                InputFieldType.URL -> listOf("123", "/", spaceLabel, "⌫", returnLabel)
+                else -> listOf("123", "🌐", ",", spaceLabel, "⌫", returnLabel)
+            }
+            val spacingPx = dp(config.keySpacingDp.toInt().coerceIn(2, 6))
+            val bottomRowLayout = LinearLayout(context).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER
+                layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f).apply {
+                    setMargins(0, dp(3), 0, dp(2))
+                }
+            }
+            for (key in bottomRow) {
+                val special = isSpecialKeyLabel(key)
+                val button = Button(context).apply {
+                    text = key
+                    isAllCaps = false
+                    setTextColor(if (key == "@") theme.glowColor else theme.keyText)
+                    typeface = KeyboardThemeRenderer.resolveTypeface(config.fontStyle)
+                    background = obtainKeyDrawable(isPressed = false, isSpecialKey = special)
+                    when {
+                        key == "123" -> setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+                        key == "🌐" -> setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
+                        key == returnLabel -> setTextSize(TypedValue.COMPLEX_UNIT_SP, 21f)
+                        else -> setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
+                    }
+                    val weight = when (key) {
+                        spaceLabel -> 3.4f
+                        "123" -> 1.2f
+                        "🌐", "@", "/" -> 1.0f
+                        "," -> 0.8f
+                        "⌫" -> 1.15f
+                        returnLabel -> 1.45f
+                        else -> 1.0f
+                    }
+                    layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, weight).apply {
+                        setMargins(spacingPx, 0, spacingPx, 0)
+                    }
+                    stateListAnimator = null
+                    setPadding(0, 0, 0, 0)
+                    minWidth = 0
+                    minimumWidth = 0
+                    minHeight = 0
+                    minimumHeight = 0
+                    setOnTouchListener { v, event ->
+                        handleKeyTouch(v as Button, key, event, special, spaceLabel)
+                    }
+                }
+                buttons.add(button)
+                bottomRowLayout.addView(button)
+            }
+            container.addView(bottomRowLayout)
+            parent.addView(container)
+            captureKeyBounds(container)
+            return
         }
 
         if (isSymbolMode) {
@@ -1302,10 +1451,93 @@ class ComposeKeyboardView(
         keyPressListener(key)
     }
 
+    private fun buildHindiExtendedGrid(spacingPx: Int): ScrollView {
+        val scroll = ScrollView(context).apply {
+            isVerticalScrollBarEnabled = true
+            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 3.05f)
+        }
+        val listCol = LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = FrameLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT)
+            setPadding(dp(2), dp(2), dp(2), dp(4))
+        }
+        for (section in hindiExtendedSections) {
+            val header = TextView(context).apply {
+                text = section.title
+                setTextColor(theme.glowColor)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
+                typeface = Typeface.DEFAULT_BOLD
+                setPadding(dp(4), dp(6), dp(4), dp(3))
+            }
+            listCol.addView(header)
+
+            val chunked = section.items.chunked(section.columns)
+            for (rowItems in chunked) {
+                val rowLayout = LinearLayout(context).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                    layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(38)).apply {
+                        setMargins(0, dp(2), 0, dp(2))
+                    }
+                }
+                for (item in rowItems) {
+                    val btn = Button(context).apply {
+                        text = item
+                        isAllCaps = false
+                        setTextColor(theme.keyText)
+                        typeface = KeyboardThemeRenderer.resolveTypeface(config.fontStyle)
+                        background = obtainKeyDrawable(isPressed = false, isSpecialKey = false)
+                        setTextSize(TypedValue.COMPLEX_UNIT_SP, if (section.columns <= 6) 16f else 17f)
+                        layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f).apply {
+                            setMargins(spacingPx, 0, spacingPx, 0)
+                        }
+                        stateListAnimator = null
+                        setPadding(0, 0, 0, 0)
+                        minWidth = 0
+                        minimumWidth = 0
+                        minHeight = 0
+                        minimumHeight = 0
+                        setOnTouchListener { v, event ->
+                            val b = v as Button
+                            when (event.action) {
+                                MotionEvent.ACTION_DOWN -> {
+                                    performTapFeedback(b)
+                                    b.background = obtainKeyDrawable(isPressed = true, isSpecialKey = false)
+                                    triggerNeonWaveFromButton(b)
+                                    showKeyPreview(b)
+                                }
+                                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                                    b.background = obtainKeyDrawable(isPressed = false, isSpecialKey = false)
+                                    hideKeyPreview()
+                                    if (event.action == MotionEvent.ACTION_UP) {
+                                        handleInternalKey(item)
+                                    }
+                                }
+                            }
+                            true
+                        }
+                    }
+                    buttons.add(btn)
+                    rowLayout.addView(btn)
+                }
+                for (empty in rowItems.size until section.columns) {
+                    rowLayout.addView(View(context).apply {
+                        layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f).apply {
+                            setMargins(spacingPx, 0, spacingPx, 0)
+                        }
+                    })
+                }
+                listCol.addView(rowLayout)
+            }
+        }
+        scroll.addView(listCol)
+        return scroll
+    }
+
     private fun isHindiBaseLetter(key: String): Boolean {
         if (key in setOf("क्ष", "त्र", "ज्ञ", "श्र")) return true
         if (key.length == 1 && (key[0] in '\u0915'..'\u0939' || key[0] in '\u0958'..'\u095F')) return true
         if (key.length == 2 && (key[0] in '\u0915'..'\u0939') && key[1] == '\u093C') return true
+        if (key.length >= 3 && key[0] in '\u0915'..'\u0939' && key[1] == '\u094D' && key[2] in '\u0915'..'\u0939') return true
         return false
     }
 
@@ -1339,6 +1571,7 @@ class ComposeKeyboardView(
     }
 
     private fun toggleSymbolMode(key: String) {
+        hindiExtendedMode = false
         when (key) {
             "!#1", "123" -> {
                 isSymbolMode = true
@@ -1558,6 +1791,7 @@ class ComposeKeyboardView(
         val idx = enabled.indexOf(config.activeLanguage)
         val next = enabled[(idx + 1) % enabled.size]
         if (next == "hi_IN") isCaps = false
+        hindiExtendedMode = false
         prefs.setString("activeLanguage", next)
         buildLayout()
         android.widget.Toast.makeText(context, "Language: ${languageLabel(next)}", android.widget.Toast.LENGTH_SHORT).show()
@@ -1573,7 +1807,7 @@ class ComposeKeyboardView(
     }
 
     private fun isSpecialKeyLabel(key: String): Boolean {
-        return key in setOf("⇧", "⇪", "स्वर", "व्यं", "⌫", "!#1", "123", "abc", "=\\<", "🌐", "😊", "﹀", "↵", "➤", "✓", "⇥", "➔", "return", "search", "🔍")
+        return key in setOf("⇧", "⇪", "स्वर", "व्यं", "संयु+", "कखग", "⌫", "!#1", "123", "abc", "=\\<", "🌐", "😊", "﹀", "↵", "➤", "✓", "⇥", "➔", "return", "search", "🔍")
     }
 
     private fun dp(value: Int): Int {

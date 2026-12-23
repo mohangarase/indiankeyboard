@@ -54,24 +54,27 @@ class AppL10n {
   static String get appTitle => 'Smart Keyboard';
   static String get splashSubtitle => t(
         'Fast Typing • Neon Wave • Handwriting • Themes',
-        'तेज़ टाइपिंग • नियॉन वेव • हैंडराइटिंग • थीम्स',
+        'तेज़ टाइपिंग • नियॉन वेव • हैंडराइटिंग • थीम',
       );
-  static String get chooseLanguageTitle => 'Choose Language / भाषा चुनें';
+  static String get chooseLanguageTitle => t(
+        'Choose Language / भाषा चुनें',
+        'अपनी भाषा चुनें / Choose Language',
+      );
   static String get chooseLanguageSubtitle => t(
         'Select your preferred app language (English is default)',
-        'अपनी पसंदीदा ऐप भाषा चुनें (English डिफ़ॉल्ट है)',
+        'अपनी पसंदीदा ऐप भाषा चुनें (अंग्रेज़ी डिफ़ॉल्ट है)',
       );
   static String get englishTitle => 'English';
-  static String get englishSubtitle => 'Default • Full app in English';
+  static String get englishSubtitle => t('Default • Full app in English', 'डिफ़ॉल्ट • पूरा ऐप अंग्रेज़ी में');
   static String get hindiTitle => 'हिन्दी (Hindi)';
-  static String get hindiSubtitle => 'देवनागरी • पूरा ऐप हिन्दी में';
-  static String get continueBtn => t('Continue to Smart Keyboard', 'Smart Keyboard में आगे बढ़ें');
+  static String get hindiSubtitle => t('Devanagari • Full app in Hindi', 'देवनागरी • पूरा ऐप हिन्दी में');
+  static String get continueBtn => t('Continue to Smart Keyboard', 'आगे बढ़ें');
 
   // Home Screen
-  static String get welcomeTitle => t('Welcome to Smart Keyboard', 'Smart Keyboard में आपका स्वागत है');
+  static String get welcomeTitle => t('Welcome to Smart Keyboard', 'स्मार्ट कीबोर्ड में आपका स्वागत है');
   static String get heroSubtitle => t(
         'Handwriting • Trending GIFs & Memes • Emoji Combos • Custom Studio',
-        'हैंडराइटिंग • ट्रेंडिंग GIFs और मीम्स • इमोजी कॉम्बो • कस्टम स्टूडियो',
+        'हैंडराइटिंग • ट्रेंडिंग GIF व मीम • इमोजी कॉम्बो • कस्टम स्टूडियो',
       );
   static String get tooltipThemes => t('Themes & Layout', 'थीम और लेआउट');
   static String get tooltipSounds => t('Sounds & Haptics', 'साउंड और हैप्टिक्स');
@@ -80,12 +83,12 @@ class AppL10n {
   static String get step1Title => t('Step 1: Enable Keyboard', 'चरण 1: कीबोर्ड सक्षम करें');
   static String get step1Desc => t(
         'Enable Smart Keyboard in your Android input method settings.',
-        'Android इनपुट मेथड सेटिंग्स में Smart Keyboard को सक्षम करें।',
+        'एंड्रॉयड इनपुट सेटिंग्स में स्मार्ट कीबोर्ड को सक्षम करें।',
       );
   static String get step2Title => t('Step 2: Select Keyboard', 'चरण 2: कीबोर्ड चुनें');
   static String get step2Desc => t(
         'Switch your active keyboard to Smart Keyboard.',
-        'अपना सक्रिय कीबोर्ड बदलकर Smart Keyboard चुनें।',
+        'अपना सक्रिय कीबोर्ड बदलकर स्मार्ट कीबोर्ड चुनें।',
       );
   static String get exploreTitle => t('Explore Features & Studios', 'फीचर्स और स्टूडियो देखें');
   static String get themesTileTitle => t('Themes & Layout', 'थीम और लेआउट');
@@ -328,4 +331,154 @@ class AppL10n {
       );
   static String cropFailed(Object e) =>
       _hi ? 'फोटो क्रॉप करने में त्रुटि: $e' : 'Failed to crop image: $e';
+
+  // Common Buttons
+  static String get save => t('Save', 'सहेजें');
+  static String get add => t('Add', 'जोड़ें');
+  static String get copied => t('Copied!', 'कॉपी हो गया!');
+
+  // Emoji Hub Screen
+  static String get emojiStudioTitle => t('Emoji & Combos Studio', 'इमोजी और कॉम्बो स्टूडियो');
+  static String get searchEmojiHint => t(
+        'Search emojis by keyword (love, fire, birthday...)',
+        'शब्द से इमोजी खोजें (प्यार, आग, जन्मदिन...)',
+      );
+  static String get searchResults => t('Search Results', 'खोज परिणाम');
+  static String get createCustomCombo => t('Create Custom Emoji Combination', 'कस्टम इमोजी कॉम्बो बनाएं');
+  static String get customComboHint => t('e.g. ☕💻🔥', 'जैसे ☕💻🔥');
+  static String get customCombos => t('Custom Combinations', 'कस्टम कॉम्बो');
+  static String get curatedCombos => t('Curated Combinations', 'लोकप्रिय कॉम्बो');
+  static String get trendingEmojis =>
+      t('Trending Emojis (long-press to favorite)', 'ट्रेंडिंग इमोजी (पसंदीदा बनाने के लिए दबाए रखें)');
+  static String get favoriteEmojis => t('Favorite Emojis', 'पसंदीदा इमोजी');
+  static String get recentlyUsed => t('Recently Used', 'हाल ही में उपयोग किए गए');
+  static String get noCustomCombosYet => t('No custom combinations yet.', 'अभी कोई कस्टम कॉम्बो नहीं है।');
+  static String copiedText(String txt) => _hi ? '"$txt" कॉपी हो गया!' : 'Copied "$txt"';
+
+  // Fun Replies Screen
+  static String get funRepliesTitle => t('Fun, Savage & Wishes', 'मज़ेदार, शायरी और शुभकामनाएँ');
+  static String get searchRepliesHint => t(
+        'Search savage, birthday, flirty, captions, slang...',
+        'शायरी, जन्मदिन, कैप्शन, मज़ेदार संदेश खोजें...',
+      );
+  static String get noRepliesFound => t('No matching replies found.', 'कोई मिलता-जुलता उत्तर नहीं मिला।');
+  static String get funReplyCopiedMsg => t(
+        'Copied! Also available directly in the keyboard 💬 tab.',
+        'कॉपी हो गया! यह सीधे कीबोर्ड के 💬 टैब में भी उपलब्ध है।',
+      );
+
+  // GIF Hub Screen
+  static String get gifHubTitle => t('GIFs, Memes & Stickers', 'GIF, मीम और स्टिकर');
+  static String get gifApiTooltip => t('Configure GIPHY/Tenor API Key', 'GIPHY/Tenor API कुंजी सेट करें');
+  static String get gifApiDialogTitle => t('GIF Search API Keys', 'GIF खोज API कुंजी');
+  static String get gifApiDialogBody => t(
+        'Optional: add a GIPHY or Tenor API key to unlock live search across millions of GIFs in the keyboard & app.',
+        'वैकल्पिक: कीबोर्ड और ऐप में लाखों लाइव GIF खोजने के लिए GIPHY या Tenor API कुंजी जोड़ें।',
+      );
+  static String get giphyApiKeyLabel => t('GIPHY API Key', 'GIPHY API कुंजी');
+  static String get tenorApiKeyLabel => t('Tenor API Key', 'Tenor API कुंजी');
+  static String get searchGifHint => t(
+        'Search funny, savage, reaction, birthday GIFs...',
+        'मज़ेदार, रिएक्शन, जन्मदिन GIF खोजें...',
+      );
+  static String get emptyFavGifs =>
+      t('Tap the heart on any GIF to save it to Favorites.', 'पसंदीदा में जोड़ने के लिए किसी भी GIF के दिल पर टैप करें।');
+  static String get noGifsFound =>
+      t('No GIFs found. Try another keyword or category.', 'कोई GIF नहीं मिला। दूसरा शब्द या श्रेणी आज़माएं।');
+  static String get gifCopiedMsg => t(
+        'GIF link copied! Or send directly from keyboard GIF tab.',
+        'GIF लिंक कॉपी हो गया! या सीधे कीबोर्ड के GIF टैब से भेजें।',
+      );
+  static String gifCategoryName(String cat) {
+    switch (cat) {
+      case 'Trending':
+        return t('Trending', 'ट्रेंडिंग');
+      case 'Most Used':
+        return t('Most Used', 'सर्वाधिक प्रयुक्त');
+      case 'Recent':
+        return t('Recent', 'हाल ही के');
+      case 'Favorites':
+        return t('Favorites', 'पसंदीदा');
+      case 'For You':
+        return t('For You', 'आपके लिए');
+      case 'Stickers':
+        return t('Stickers', 'स्टिकर');
+      case 'Reactions':
+        return t('Reactions', 'रिएक्शन');
+      case 'Funny':
+        return t('Funny', 'मज़ेदार');
+      case 'Savage':
+        return t('Savage', 'सैवेज');
+      case 'Love':
+        return t('Love', 'प्यार');
+      case 'Birthday':
+        return t('Birthday', 'जन्मदिन');
+      default:
+        return cat;
+    }
+  }
+
+  // Productivity Screen
+  static String get productivityTitle => t('Smart Typing & Productivity', 'स्मार्ट टाइपिंग और उत्पादकता');
+  static String get tabTypingLangs => t('Typing & Languages', 'टाइपिंग और भाषाएँ');
+  static String get tabClipboard => t('Clipboard', 'क्लिपबोर्ड');
+  static String get tabTemplates => t('Templates', 'टेम्पलेट');
+  static String get tabShortcutsDict => t('Shortcuts & Dict', 'शॉर्टकट और शब्दकोश');
+  static String get smartTypingHeader => t('Smart Typing', 'स्मार्ट टाइपिंग');
+  static String get nextWordPred => t('Next-Word Prediction', 'अगले शब्द का अनुमान');
+  static String get nextWordPredSub => t('Suggest likely next words while typing', 'टाइप करते समय संभावित अगले शब्द सुझाएं');
+  static String get autoCorrection => t('Auto-Correction', 'ऑटो-करेक्शन');
+  static String get autoCorrectionSub => t('Automatically fix common typos on space', 'स्पेस दबाने पर आम वर्तनी की गलतियाँ ठीक करें');
+  static String get autoCap => t('Auto-Capitalization', 'ऑटो-कैपिटलाइज़ेशन');
+  static String get autoCapSub => t('Capitalize first word of sentences', 'वाक्य के पहले अक्षर को बड़ा करें');
+  static String get swipeTyping => t('Swipe / Glide Typing', 'स्वाइप / ग्लाइड टाइपिंग');
+  static String get swipeTypingSub => t('Slide across keys to type words', 'शब्द टाइप करने के लिए कीज़ पर उंगली स्लाइड करें');
+  static String get emojiPred => t('Emoji Prediction', 'इमोजी सुझाव');
+  static String get emojiPredSub => t('Show matching emojis in suggestion bar', 'सुझाव बार में मिलते-जुलते इमोजी दिखाएं');
+  static String get alwaysShowNumberRow => t('Always Show Number Row', 'हमेशा नंबर पंक्ति दिखाएं');
+  static String get activeEnabledLangs => t('Active & Enabled Languages', 'सक्रिय और सक्षम भाषाएँ');
+  static String get autoDetectLang => t('Automatic Language Detection', 'स्वचालित भाषा पहचान');
+  static String get autoDetectLangSub => t(
+        'Detect English, Hindi & Hinglish while typing',
+        'टाइप करते समय अंग्रेज़ी, हिन्दी और हिंग्लिश पहचानें',
+      );
+  static String get primaryKbLang => t('Primary Keyboard Language', 'मुख्य कीबोर्ड भाषा');
+  static String kbLangLabel(String key) {
+    switch (key) {
+      case 'en_IN':
+        return t('English', 'अंग्रेज़ी (English)');
+      case 'hinglish':
+        return t('Hinglish (Roman → हिन्दी)', 'हिंग्लिश (रोमन → हिन्दी)');
+      case 'hi_IN':
+        return t('Hindi (हिन्दी Keyboard)', 'हिन्दी (हिन्दी कीबोर्ड)');
+      default:
+        return key;
+    }
+  }
+  static String get emptyClipboardMsg => t(
+        'No clipboard history yet.\nCopy text anywhere and it will appear here (passwords & payment details are never stored).',
+        'अभी कोई क्लिपबोर्ड हिस्ट्री नहीं है।\nकहीं भी टेक्स्ट कॉपी करें और वह यहाँ दिखेगा (पासवर्ड व पेमेंट विवरण कभी सेव नहीं होते)।',
+      );
+  static String savedItemsCount(int count) =>
+      _hi ? '$count सहेजे गए आइटम' : '$count saved items';
+  static String get clearUnpinned => t('Clear Unpinned', 'अनपिन साफ़ करें');
+  static String get addTemplate => t('Add Template', 'टेम्पलेट जोड़ें');
+  static String get templateCopied => t('Template copied!', 'टेम्पलेट कॉपी हो गया!');
+  static String get newTextTemplate => t('New Text Template', 'नया टेक्स्ट टेम्पलेट');
+  static String get templateTitleLabel => t('Title', 'शीर्षक');
+  static String get templateCatLabel => t('Category (Work, Email, Personal)', 'श्रेणी (कार्य, ईमेल, व्यक्तिगत)');
+  static String get templateContentLabel => t('Message Content', 'संदेश सामग्री');
+  static String get textShortcutsTitle => t('Text Shortcuts (type + space)', 'टेक्स्ट शॉर्टकट (टाइप + स्पेस)');
+  static String get dynamicTriggersHint => t(
+        'Built-in dynamic triggers: /date, /time, /dt',
+        'अंतर्निहित डायनामिक ट्रिगर: /date, /time, /dt',
+      );
+  static String get newQuickShortcut => t('New Quick Shortcut', 'नया त्वरित शॉर्टकट');
+  static String get triggerHint => t('Trigger (e.g. /addr)', 'ट्रिगर (जैसे /addr)');
+  static String get expandedTextLabel => t('Expanded Text', 'विस्तारित टेक्स्ट');
+  static String get customDictionary => t('Custom Dictionary', 'कस्टम शब्दकोश');
+  static String get addWord => t('Add Word', 'शब्द जोड़ें');
+  static String get addToCustomDict => t('Add to Custom Dictionary', 'कस्टम शब्दकोश में जोड़ें');
+  static String get wordOrName => t('Word or Name', 'शब्द या नाम');
+  static String get noCustomWordsYet => t('No custom words added yet.', 'अभी तक कोई कस्टम शब्द नहीं जोड़ा गया है।');
 }

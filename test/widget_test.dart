@@ -46,14 +46,14 @@ void main() {
     await tester.tap(find.text('हिन्दी (Hindi)'));
     await tester.pumpAndSettle();
 
-    expect(find.text('अपनी पसंदीदा ऐप भाषा चुनें (English डिफ़ॉल्ट है)'), findsOneWidget);
-    expect(find.text('Smart Keyboard में आगे बढ़ें'), findsOneWidget);
+    expect(find.text('अपनी पसंदीदा ऐप भाषा चुनें (अंग्रेज़ी डिफ़ॉल्ट है)'), findsOneWidget);
+    expect(find.text('आगे बढ़ें'), findsOneWidget);
 
-    await tester.ensureVisible(find.text('Smart Keyboard में आगे बढ़ें'));
-    await tester.tap(find.text('Smart Keyboard में आगे बढ़ें'));
+    await tester.ensureVisible(find.text('आगे बढ़ें'));
+    await tester.tap(find.text('आगे बढ़ें'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Smart Keyboard में आपका स्वागत है'), findsOneWidget);
+    expect(find.text('स्मार्ट कीबोर्ड में आपका स्वागत है'), findsOneWidget);
   });
 
   test('AiService offline grammar fix and sensitive data guard', () async {

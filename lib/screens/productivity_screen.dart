@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/app_localizations.dart';
 import '../models/keyboard_settings.dart';
 import '../services/platform_bridge.dart';
 
@@ -67,17 +68,17 @@ class _ProductivityScreenState extends State<ProductivityScreen> with SingleTick
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('New Text Template'),
+        title: Text(AppL10n.newTextTemplate),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            TextField(controller: titleCtrl, decoration: const InputDecoration(labelText: 'Title')),
-            TextField(controller: catCtrl, decoration: const InputDecoration(labelText: 'Category (Work, Email, Personal)')),
-            TextField(controller: contentCtrl, maxLines: 3, decoration: const InputDecoration(labelText: 'Message Content')),
+            TextField(controller: titleCtrl, decoration: InputDecoration(labelText: AppL10n.templateTitleLabel)),
+            TextField(controller: catCtrl, decoration: InputDecoration(labelText: AppL10n.templateCatLabel)),
+            TextField(controller: contentCtrl, maxLines: 3, decoration: InputDecoration(labelText: AppL10n.templateContentLabel)),
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(AppL10n.cancel)),
           FilledButton(
             onPressed: () async {
               if (titleCtrl.text.trim().isEmpty || contentCtrl.text.trim().isEmpty) return;
@@ -95,7 +96,7 @@ class _ProductivityScreenState extends State<ProductivityScreen> with SingleTick
               setState(() => _templates = updated);
               if (ctx.mounted) Navigator.pop(ctx);
             },
-            child: const Text('Save'),
+            child: Text(AppL10n.save),
           ),
         ],
       ),
@@ -108,16 +109,16 @@ class _ProductivityScreenState extends State<ProductivityScreen> with SingleTick
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('New Quick Shortcut'),
+        title: Text(AppL10n.newQuickShortcut),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            TextField(controller: triggerCtrl, decoration: const InputDecoration(labelText: 'Trigger (e.g. /addr)')),
-            TextField(controller: expansionCtrl, maxLines: 2, decoration: const InputDecoration(labelText: 'Expanded Text')),
+            TextField(controller: triggerCtrl, decoration: InputDecoration(labelText: AppL10n.triggerHint)),
+            TextField(controller: expansionCtrl, maxLines: 2, decoration: InputDecoration(labelText: AppL10n.expandedTextLabel)),
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(AppL10n.cancel)),
           FilledButton(
             onPressed: () async {
               final k = triggerCtrl.text.trim();
@@ -129,7 +130,7 @@ class _ProductivityScreenState extends State<ProductivityScreen> with SingleTick
               setState(() => _shortcuts = updated);
               if (ctx.mounted) Navigator.pop(ctx);
             },
-            child: const Text('Save'),
+            child: Text(AppL10n.save),
           ),
         ],
       ),
@@ -141,10 +142,10 @@ class _ProductivityScreenState extends State<ProductivityScreen> with SingleTick
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Add to Custom Dictionary'),
-        content: TextField(controller: wordCtrl, decoration: const InputDecoration(labelText: 'Word or Name')),
+        title: Text(AppL10n.addToCustomDict),
+        content: TextField(controller: wordCtrl, decoration: InputDecoration(labelText: AppL10n.wordOrName)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(AppL10n.cancel)),
           FilledButton(
             onPressed: () async {
               final w = wordCtrl.text.trim();
@@ -155,7 +156,7 @@ class _ProductivityScreenState extends State<ProductivityScreen> with SingleTick
               setState(() => _dictionary = dict);
               if (ctx.mounted) Navigator.pop(ctx);
             },
-            child: const Text('Add'),
+            child: Text(AppL10n.add),
           ),
         ],
       ),
@@ -166,15 +167,15 @@ class _ProductivityScreenState extends State<ProductivityScreen> with SingleTick
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Smart Typing & Productivity'),
+        title: Text(AppL10n.productivityTitle),
         bottom: TabBar(
           controller: _tabController,
           isScrollable: true,
-          tabs: const [
-            Tab(text: 'Typing & Languages'),
-            Tab(text: 'Clipboard'),
-            Tab(text: 'Templates'),
-            Tab(text: 'Shortcuts & Dict'),
+          tabs: [
+            Tab(text: AppL10n.tabTypingLangs),
+            Tab(text: AppL10n.tabClipboard),
+            Tab(text: AppL10n.tabTemplates),
+            Tab(text: AppL10n.tabShortcutsDict),
           ],
         ),
       ),
@@ -196,73 +197,73 @@ class _ProductivityScreenState extends State<ProductivityScreen> with SingleTick
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        const Text('Smart Typing', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+        Text(AppL10n.smartTypingHeader, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
         SwitchListTile(
-          title: const Text('Next-Word Prediction'),
-          subtitle: const Text('Suggest likely next words while typing'),
+          title: Text(AppL10n.nextWordPred),
+          subtitle: Text(AppL10n.nextWordPredSub),
           value: _settings.nextWordPredictionEnabled,
           onChanged: (v) => _updateSetting(_settings.copyWith(nextWordPredictionEnabled: v)),
         ),
         SwitchListTile(
-          title: const Text('Auto-Correction'),
-          subtitle: const Text('Automatically fix common typos on space'),
+          title: Text(AppL10n.autoCorrection),
+          subtitle: Text(AppL10n.autoCorrectionSub),
           value: _settings.autoCorrectEnabled,
           onChanged: (v) => _updateSetting(_settings.copyWith(autoCorrectEnabled: v)),
         ),
         SwitchListTile(
-          title: const Text('Auto-Capitalization'),
-          subtitle: const Text('Capitalize first word of sentences'),
+          title: Text(AppL10n.autoCap),
+          subtitle: Text(AppL10n.autoCapSub),
           value: _settings.autoCapsEnabled,
           onChanged: (v) => _updateSetting(_settings.copyWith(autoCapsEnabled: v)),
         ),
         SwitchListTile(
-          title: const Text('Swipe / Glide Typing'),
-          subtitle: const Text('Slide across keys to type words'),
+          title: Text(AppL10n.swipeTyping),
+          subtitle: Text(AppL10n.swipeTypingSub),
           value: _settings.swipeTypingEnabled,
           onChanged: (v) => _updateSetting(_settings.copyWith(swipeTypingEnabled: v)),
         ),
         SwitchListTile(
-          title: const Text('Emoji Prediction'),
-          subtitle: const Text('Show matching emojis in suggestion bar'),
+          title: Text(AppL10n.emojiPred),
+          subtitle: Text(AppL10n.emojiPredSub),
           value: _settings.emojiPredictionEnabled,
           onChanged: (v) => _updateSetting(_settings.copyWith(emojiPredictionEnabled: v)),
         ),
         SwitchListTile(
-          title: const Text('Always Show Number Row'),
+          title: Text(AppL10n.alwaysShowNumberRow),
           value: _settings.showNumberRow,
           onChanged: (v) => _updateSetting(_settings.copyWith(showNumberRow: v)),
         ),
         const Divider(height: 24),
-        const Text('Active & Enabled Languages', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+        Text(AppL10n.activeEnabledLangs, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
         SwitchListTile(
-          title: const Text('Automatic Language Detection'),
-          subtitle: const Text('Detect English, Hindi & Hinglish while typing'),
+          title: Text(AppL10n.autoDetectLang),
+          subtitle: Text(AppL10n.autoDetectLangSub),
           value: _settings.autoDetectLanguage,
           onChanged: (v) => _updateSetting(_settings.copyWith(autoDetectLanguage: v)),
         ),
         const SizedBox(height: 8),
         DropdownButtonFormField<String>(
           initialValue: _languageLabels.containsKey(_settings.activeLanguage) ? _settings.activeLanguage : 'en_IN',
-          decoration: const InputDecoration(labelText: 'Primary Keyboard Language', border: OutlineInputBorder()),
-          items: _languageLabels.entries
-              .map((e) => DropdownMenuItem(value: e.key, child: Text(e.value)))
+          decoration: InputDecoration(labelText: AppL10n.primaryKbLang, border: const OutlineInputBorder()),
+          items: _languageLabels.keys
+              .map((key) => DropdownMenuItem(value: key, child: Text(AppL10n.kbLangLabel(key))))
               .toList(),
           onChanged: (v) {
             if (v != null) _updateSetting(_settings.copyWith(activeLanguage: v));
           },
         ),
         const SizedBox(height: 12),
-        ..._languageLabels.entries.map((entry) {
-          final enabled = _settings.enabledLanguages.contains(entry.key);
+        ..._languageLabels.keys.map((key) {
+          final enabled = _settings.enabledLanguages.contains(key);
           return CheckboxListTile(
-            title: Text(entry.value),
+            title: Text(AppL10n.kbLangLabel(key)),
             value: enabled,
             onChanged: (checked) {
               final next = List<String>.from(_settings.enabledLanguages);
               if (checked == true) {
-                if (!next.contains(entry.key)) next.add(entry.key);
+                if (!next.contains(key)) next.add(key);
               } else if (next.length > 1) {
-                next.remove(entry.key);
+                next.remove(key);
               }
               _updateSetting(_settings.copyWith(enabledLanguages: next));
             },
@@ -274,11 +275,11 @@ class _ProductivityScreenState extends State<ProductivityScreen> with SingleTick
 
   Widget _buildClipboardTab() {
     if (_clips.isEmpty) {
-      return const Center(
+      return Center(
         child: Padding(
-          padding: EdgeInsets.all(24),
+          padding: const EdgeInsets.all(24),
           child: Text(
-            'No clipboard history yet.\nCopy text anywhere and it will appear here (passwords & payment details are never stored).',
+            AppL10n.emptyClipboardMsg,
             textAlign: TextAlign.center,
           ),
         ),
@@ -291,14 +292,14 @@ class _ProductivityScreenState extends State<ProductivityScreen> with SingleTick
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('${_clips.length} saved items', style: Theme.of(context).textTheme.bodySmall),
+              Text(AppL10n.savedItemsCount(_clips.length), style: Theme.of(context).textTheme.bodySmall),
               TextButton.icon(
                 onPressed: () async {
                   await PlatformBridge.clearClipboardHistory(keepPinned: true);
                   await _loadAll();
                 },
                 icon: const Icon(Icons.cleaning_services_outlined, size: 18),
-                label: const Text('Clear Unpinned'),
+                label: Text(AppL10n.clearUnpinned),
               ),
             ],
           ),
@@ -328,7 +329,7 @@ class _ProductivityScreenState extends State<ProductivityScreen> with SingleTick
                           await PlatformBridge.copyToClipboard(clip.text);
                           if (!mounted) return;
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('Copied!'), duration: Duration(seconds: 1)),
+                            SnackBar(content: Text(AppL10n.copied), duration: const Duration(seconds: 1)),
                           );
                         },
                       ),
@@ -355,7 +356,7 @@ class _ProductivityScreenState extends State<ProductivityScreen> with SingleTick
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _showAddTemplateDialog,
         icon: const Icon(Icons.add),
-        label: const Text('Add Template'),
+        label: Text(AppL10n.addTemplate),
       ),
       body: ListView.builder(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 80),
@@ -375,7 +376,7 @@ class _ProductivityScreenState extends State<ProductivityScreen> with SingleTick
                       await PlatformBridge.copyToClipboard(t.content);
                       if (!mounted) return;
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Template copied!'), duration: Duration(seconds: 1)),
+                        SnackBar(content: Text(AppL10n.templateCopied), duration: const Duration(seconds: 1)),
                       );
                     },
                   ),
@@ -403,16 +404,16 @@ class _ProductivityScreenState extends State<ProductivityScreen> with SingleTick
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Text('Text Shortcuts (type + space)', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+            Text(AppL10n.textShortcutsTitle, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
             FilledButton.tonalIcon(
               onPressed: _showAddShortcutDialog,
               icon: const Icon(Icons.add),
-              label: const Text('Add'),
+              label: Text(AppL10n.add),
             ),
           ],
         ),
         const SizedBox(height: 4),
-        const Text('Built-in dynamic triggers: /date, /time, /dt', style: TextStyle(fontSize: 12, color: Colors.grey)),
+        Text(AppL10n.dynamicTriggersHint, style: const TextStyle(fontSize: 12, color: Colors.grey)),
         const SizedBox(height: 8),
         ..._shortcuts.entries.map((e) {
           return Card(
@@ -434,17 +435,17 @@ class _ProductivityScreenState extends State<ProductivityScreen> with SingleTick
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Text('Custom Dictionary', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+            Text(AppL10n.customDictionary, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
             FilledButton.tonalIcon(
               onPressed: _showAddWordDialog,
               icon: const Icon(Icons.add),
-              label: const Text('Add Word'),
+              label: Text(AppL10n.addWord),
             ),
           ],
         ),
         const SizedBox(height: 8),
         if (_dictionary.isEmpty)
-          const Text('No custom words added yet.')
+          Text(AppL10n.noCustomWordsYet)
         else
           Wrap(
             spacing: 8,

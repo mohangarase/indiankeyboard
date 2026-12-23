@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../data/fun_content.dart';
+import '../l10n/app_localizations.dart';
 import '../services/platform_bridge.dart';
 
 class FunRepliesScreen extends StatefulWidget {
@@ -23,7 +24,7 @@ class _FunRepliesScreenState extends State<FunRepliesScreen> {
             .toList();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Fun, Savage & Wishes')),
+      appBar: AppBar(title: Text(AppL10n.funRepliesTitle)),
       body: Column(
         children: [
           Padding(
@@ -31,7 +32,7 @@ class _FunRepliesScreenState extends State<FunRepliesScreen> {
             child: TextField(
               onChanged: (v) => setState(() => _query = v),
               decoration: InputDecoration(
-                hintText: 'Search savage, birthday, flirty, captions, slang...',
+                hintText: AppL10n.searchRepliesHint,
                 prefixIcon: const Icon(Icons.search),
                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
               ),
@@ -60,7 +61,7 @@ class _FunRepliesScreenState extends State<FunRepliesScreen> {
           const SizedBox(height: 8),
           Expanded(
             child: items.isEmpty
-                ? const Center(child: Text('No matching replies found.'))
+                ? Center(child: Text(AppL10n.noRepliesFound))
                 : ListView.builder(
                     padding: const EdgeInsets.all(14),
                     itemCount: items.length,
@@ -76,9 +77,9 @@ class _FunRepliesScreenState extends State<FunRepliesScreen> {
                               await PlatformBridge.copyToClipboard(line);
                               if (!context.mounted) return;
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text('Copied! Also available directly in the keyboard 💬 tab.'),
-                                  duration: Duration(seconds: 1),
+                                SnackBar(
+                                  content: Text(AppL10n.funReplyCopiedMsg),
+                                  duration: const Duration(seconds: 1),
                                 ),
                               );
                             },

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/app_localizations.dart';
 import '../services/platform_bridge.dart';
 
 class EmojiHubScreen extends StatefulWidget {
@@ -66,7 +67,7 @@ class _EmojiHubScreenState extends State<EmojiHubScreen> {
     await PlatformBridge.copyToClipboard(text);
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Copied "$text"'), duration: const Duration(seconds: 1)),
+      SnackBar(content: Text(AppL10n.copiedText(text)), duration: const Duration(seconds: 1)),
     );
   }
 
@@ -90,7 +91,7 @@ class _EmojiHubScreenState extends State<EmojiHubScreen> {
             .toList();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Emoji & Combos Studio')),
+      appBar: AppBar(title: Text(AppL10n.emojiStudioTitle)),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : ListView(
@@ -100,56 +101,56 @@ class _EmojiHubScreenState extends State<EmojiHubScreen> {
                   controller: _searchCtrl,
                   onChanged: (_) => setState(() {}),
                   decoration: InputDecoration(
-                    hintText: 'Search emojis by keyword (love, fire, birthday...)',
+                    hintText: AppL10n.searchEmojiHint,
                     prefixIcon: const Icon(Icons.search),
                     border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
                   ),
                 ),
                 if (q.isNotEmpty) ...[
                   const SizedBox(height: 12),
-                  const Text('Search Results', style: TextStyle(fontWeight: FontWeight.bold)),
+                  Text(AppL10n.searchResults, style: const TextStyle(fontWeight: FontWeight.bold)),
                   const SizedBox(height: 8),
                   _emojiWrap(filtered),
                 ],
                 const SizedBox(height: 16),
-                const Text('Create Custom Emoji Combination', style: TextStyle(fontWeight: FontWeight.bold)),
+                Text(AppL10n.createCustomCombo, style: const TextStyle(fontWeight: FontWeight.bold)),
                 const SizedBox(height: 8),
                 Row(
                   children: [
                     Expanded(
                       child: TextField(
                         controller: _comboCtrl,
-                        decoration: const InputDecoration(
-                          hintText: 'e.g. ☕💻🔥',
-                          border: OutlineInputBorder(),
+                        decoration: InputDecoration(
+                          hintText: AppL10n.customComboHint,
+                          border: const OutlineInputBorder(),
                         ),
                       ),
                     ),
                     const SizedBox(width: 8),
-                    FilledButton(onPressed: _addCombo, child: const Text('Save')),
+                    FilledButton(onPressed: _addCombo, child: Text(AppL10n.save)),
                   ],
                 ),
                 const SizedBox(height: 16),
-                const Text('Custom Combinations', style: TextStyle(fontWeight: FontWeight.bold)),
+                Text(AppL10n.customCombos, style: const TextStyle(fontWeight: FontWeight.bold)),
                 const SizedBox(height: 8),
                 _comboWrap(_customCombos, removable: true),
                 const SizedBox(height: 16),
-                const Text('Curated Combinations', style: TextStyle(fontWeight: FontWeight.bold)),
+                Text(AppL10n.curatedCombos, style: const TextStyle(fontWeight: FontWeight.bold)),
                 const SizedBox(height: 8),
                 _comboWrap(_curatedCombos),
                 const SizedBox(height: 16),
-                const Text('Trending Emojis (long-press to favorite)', style: TextStyle(fontWeight: FontWeight.bold)),
+                Text(AppL10n.trendingEmojis, style: const TextStyle(fontWeight: FontWeight.bold)),
                 const SizedBox(height: 8),
                 _emojiWrap(_trending),
                 if (_favorites.isNotEmpty) ...[
                   const SizedBox(height: 16),
-                  const Text('Favorite Emojis', style: TextStyle(fontWeight: FontWeight.bold)),
+                  Text(AppL10n.favoriteEmojis, style: const TextStyle(fontWeight: FontWeight.bold)),
                   const SizedBox(height: 8),
                   _emojiWrap(_favorites),
                 ],
                 if (_recent.isNotEmpty) ...[
                   const SizedBox(height: 16),
-                  const Text('Recently Used', style: TextStyle(fontWeight: FontWeight.bold)),
+                  Text(AppL10n.recentlyUsed, style: const TextStyle(fontWeight: FontWeight.bold)),
                   const SizedBox(height: 8),
                   _emojiWrap(_recent),
                 ],
@@ -192,7 +193,7 @@ class _EmojiHubScreenState extends State<EmojiHubScreen> {
 
   Widget _comboWrap(List<String> list, {bool removable = false}) {
     if (list.isEmpty) {
-      return const Text('No custom combinations yet.');
+      return Text(AppL10n.noCustomCombosYet);
     }
     return Wrap(
       spacing: 8,

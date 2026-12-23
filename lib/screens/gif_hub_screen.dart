@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/app_localizations.dart';
 import '../models/keyboard_settings.dart';
 import '../services/gif_api_service.dart';
 import '../services/platform_bridge.dart';
@@ -128,19 +129,19 @@ class _GifHubScreenState extends State<GifHubScreen> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('GIF Search API Keys'),
+        title: Text(AppL10n.gifApiDialogTitle),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text('Optional: add a GIPHY or Tenor API key to unlock live search across millions of GIFs in the keyboard & app.'),
+            Text(AppL10n.gifApiDialogBody),
             const SizedBox(height: 12),
-            TextField(controller: giphyCtrl, decoration: const InputDecoration(labelText: 'GIPHY API Key')),
+            TextField(controller: giphyCtrl, decoration: InputDecoration(labelText: AppL10n.giphyApiKeyLabel)),
             const SizedBox(height: 8),
-            TextField(controller: tenorCtrl, decoration: const InputDecoration(labelText: 'Tenor API Key')),
+            TextField(controller: tenorCtrl, decoration: InputDecoration(labelText: AppL10n.tenorApiKeyLabel)),
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(AppL10n.cancel)),
           FilledButton(
             onPressed: () async {
               final updated = _settings.copyWith(
@@ -152,7 +153,7 @@ class _GifHubScreenState extends State<GifHubScreen> {
               setState(() => _settings = updated);
               if (ctx.mounted) Navigator.pop(ctx);
             },
-            child: const Text('Save'),
+            child: Text(AppL10n.save),
           ),
         ],
       ),
@@ -163,11 +164,11 @@ class _GifHubScreenState extends State<GifHubScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('GIFs, Memes & Stickers'),
+        title: Text(AppL10n.gifHubTitle),
         actions: [
           IconButton(
             icon: const Icon(Icons.key),
-            tooltip: 'Configure GIPHY/Tenor API Key',
+            tooltip: AppL10n.gifApiTooltip,
             onPressed: _openApiKeyDialog,
           ),
         ],
@@ -183,7 +184,7 @@ class _GifHubScreenState extends State<GifHubScreen> {
                     textInputAction: TextInputAction.search,
                     onSubmitted: _runSearch,
                     decoration: InputDecoration(
-                      hintText: 'Search funny, savage, reaction, birthday GIFs...',
+                      hintText: AppL10n.searchGifHint,
                       prefixIcon: const Icon(Icons.search),
                       suffixIcon: _searchCtrl.text.isNotEmpty
                           ? IconButton(
@@ -205,7 +206,7 @@ class _GifHubScreenState extends State<GifHubScreen> {
                     itemBuilder: (_, idx) {
                       final cat = GifApiService.gifCategories[idx];
                       return ChoiceChip(
-                        label: Text(cat),
+                        label: Text(AppL10n.gifCategoryName(cat)),
                         selected: _searchCtrl.text.isEmpty && _selectedCategory == cat,
                         onSelected: (_) => _applyCategory(cat),
                       );
@@ -219,8 +220,8 @@ class _GifHubScreenState extends State<GifHubScreen> {
                       ? Center(
                           child: Text(
                             _selectedCategory == 'Favorites'
-                                ? 'Tap the heart on any GIF to save it to Favorites.'
-                                : 'No GIFs found. Try another keyword or category.',
+                                ? AppL10n.emptyFavGifs
+                                : AppL10n.noGifsFound,
                             textAlign: TextAlign.center,
                           ),
                         )
@@ -275,9 +276,9 @@ class _GifHubScreenState extends State<GifHubScreen> {
                                               await PlatformBridge.recordGifUse(item.url);
                                               if (!context.mounted) return;
                                               ScaffoldMessenger.of(context).showSnackBar(
-                                                const SnackBar(
-                                                  content: Text('GIF link copied! Or send directly from keyboard GIF tab.'),
-                                                  duration: Duration(seconds: 1),
+                                                SnackBar(
+                                                  content: Text(AppL10n.gifCopiedMsg),
+                                                  duration: const Duration(seconds: 1),
                                                 ),
                                               );
                                             },

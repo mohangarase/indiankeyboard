@@ -141,7 +141,13 @@ class KeyboardService : InputMethodService() {
 
         when (key) {
             "⌫", "DEL" -> {
-                ic.deleteSurroundingText(1, 0)
+                val before = ic.getTextBeforeCursor(4, 0)?.toString() ?: ""
+                val deleteCount = when {
+                    before.endsWith("\u200C") -> 2.coerceAtMost(before.length)
+                    before.length >= 2 && before[before.length - 2] == '\u200C' -> 2
+                    else -> 1
+                }
+                ic.deleteSurroundingText(deleteCount, 0)
             }
             "🔍", "ENTER", "↵", "➤", "✓", "⇥", "➔", "return" -> {
                 commitHinglishWordBeforeCursor(ic)
@@ -178,12 +184,29 @@ class KeyboardService : InputMethodService() {
                 if (key in setOf(".", ",", "?", "!", "।", "॥")) {
                     commitHinglishWordBeforeCursor(ic)
                 }
-                ic.commitText(key, 1)
+                val textToCommit = if (shouldPreserveStandaloneRephHalant(ic, key)) {
+                    "\u200C$key"
+                } else {
+                    key
+                }
+                ic.commitText(textToCommit, 1)
             }
         }
 
         updateCapsState(ic)
         checkSuggestions(ic)
+    }
+
+    private fun shouldPreserveStandaloneRephHalant(ic: InputConnection, key: String): Boolean {
+        if (key.isEmpty()) return false
+        val first = key[0]
+        val isHindiConsonant = first in '\u0915'..'\u0939' || first in '\u0958'..'\u095F'
+        if (!isHindiConsonant) return false
+        val before = ic.getTextBeforeCursor(4, 0)?.toString() ?: return false
+        if (!before.endsWith("\u0930\u094D")) return false
+        // Preserve bottom halant for standalone र + ् (e.g. जर् + स -> जर्‌स),
+        // while keeping conjuncts like प्र् / त्र् untouched.
+        return before.length < 3 || before[before.length - 3] != '\u094D'
     }
 
     private fun commitHinglishWordBeforeCursor(ic: InputConnection) {
